@@ -1,0 +1,10 @@
+Example excerpt from a previous local/CI investigation:
+
+[INFO] Starting static-site validation
+[INFO] Repository workspace: /home/runner/work/team-status-portal/team-status-portal
+[ERROR] test: site/index.html: No such file or directory
+[HINT] Inspect the current working directory and the SITE_DIR environment variable.
+
+[INFO] Packaging step
+[ERROR] cp: cannot stat 'public/.': No such file or directory
+[HINT] The repository contains a directory named 'site'. Check workflow-level environment configuration.

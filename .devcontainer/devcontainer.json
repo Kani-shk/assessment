@@ -1,0 +1,12 @@
+{
+  "name": "GitHub Actions Debugging Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.vscode-github-actions",
+        "eamodio.gitlens"
+      ]
+    }
+  }
+}

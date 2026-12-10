@@ -1,0 +1,40 @@
+name: Static Site CI
+
+on:
+  push:
+    branches: [ "develop" ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate and package static site
+    runs-on: ubuntu-latest
+    env:
+      SITE_DIR: public
+      OUTPUT_DIR: dist
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up shell
+        run: |
+          echo "Runner: $RUNNER_OS"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          echo "Branch: $GITHUB_REF_NAME"
+
+      - name: Validate site
+        working-directory: website
+        run: bash scripts/validate-site.sh
+
+      - name: Package site
+        run: bash scripts/package-site.sh
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: team-status-site
+          path: build/
+          if-no-files-found: error
